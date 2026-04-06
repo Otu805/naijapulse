@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaijaPulse Daily - Nigeria's Heartbeat</title>
+<meta name="description" content="NaijaPulse Daily - Your #1 source for Nigeria and Africa's latest news, trends, and stories.">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2423290395835855" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #1a237e;
+  --navy-light: #283593;
+  --gold: #ffd600;
+  --gold-dark: #f9a825;
+  --white: #ffffff;
+  --light: #f5f6fa;
+  --gray: #6c757d;
+  --dark: #111827;
+  --shadow: 0 4px 24px rgba(26,35,126,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Source Sans 3',sans-serif; background:var(--light); color:var(--dark); }
+
+.topbar {
+  background:var(--navy); color:var(--gold);
+  font-size:0.78rem; font-weight:600; letter-spacing:0.05em;
+  padding:6px 20px; display:flex; justify-content:space-between; align-items:center;
+}
+.ticker { overflow:hidden; white-space:nowrap; flex:1; margin:0 16px; }
+.ticker span { display:inline-block; animation:ticker 35s linear infinite; }
+@keyframes ticker { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
+
+header {
+  background:var(--white); border-bottom:4px solid var(--gold);
+  padding:14px 20px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-icon { width:44px; height:44px; background:var(--navy); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+.logo-text h1 { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:900; color:var(--navy); line-height:1; }
+.logo-text span { font-size:0.68rem; color:var(--gray); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+.header-date { font-size:0.78rem; color:var(--gray); }
+
+nav { background:var(--navy); display:flex; overflow-x:auto; scrollbar-width:none; padding:0 16px; }
+nav::-webkit-scrollbar { display:none; }
+nav a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.82rem; font-weight:600; padding:12px 14px; white-space:nowrap; border-bottom:3px solid transparent; transition:all 0.2s; letter-spacing:0.02em; }
+nav a:hover, nav a.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+.ad-wrap { background:var(--white); border-top:1px solid #eee; border-bottom:1px solid #eee; padding:10px; text-align:center; }
+.ad-label { font-size:0.62rem; color:#bbb; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+
+.container { max-width:1100px; margin:0 auto; padding:24px 16px; display:grid; grid-template-columns:1fr 300px; gap:24px; }
+
+.hero {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+  border-radius:16px; overflow:hidden; position:relative;
+  min-height:280px; display:flex; align-items:flex-end; padding:28px;
+  cursor:pointer; margin-bottom:24px;
+}
+.hero-badge { position:absolute; top:20px; left:20px; background:var(--gold); color:var(--navy); font-size:0.7rem; font-weight:700; padding:4px 12px; border-radius:20px; letter-spacing:0.08em; text-transform:uppercase; }
+.hero-content { position:relative; z-index:1; }
+.hero-cat { color:var(--gold); font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px; }
+.hero h2 { font-family:'Playfair Display',serif; font-size:1.65rem; color:var(--white); font-weight:900; line-height:1.25; margin-bottom:10px; max-width:560px; }
+.hero p { color:rgba(255,255,255,0.75); font-size:0.9rem; line-height:1.5; max-width:480px; }
+.hero-meta { margin-top:14px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.hero-meta span { color:rgba(255,255,255,0.55); font-size:0.75rem; }
+.read-btn { background:var(--gold); color:var(--navy); border:none; padding:8px 20px; border-radius:20px; font-weight:700; font-size:0.8rem; cursor:pointer; transition:0.2s; }
+.read-btn:hover { background:var(--gold-dark); }
+
+.section-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin-bottom:16px; }
+
+.cats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.cat-card { background:var(--white); border-radius:12px; padding:16px 10px; text-align:center; cursor:pointer; box-shadow:var(--shadow); transition:all 0.2s; border-bottom:3px solid transparent; }
+.cat-card:hover { border-bottom-color:var(--gold); transform:translateY(-2px); }
+.cat-card .icon { font-size:1.7rem; margin-bottom:6px; }
+.cat-card span { font-size:0.74rem; font-weight:700; color:var(--navy); }
+
+.news-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.card { background:var(--white); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); cursor:pointer; transition:transform 0.2s,box-shadow 0.2s; }
+.card:hover { transform:translateY(-4px); box-shadow:0 8px 32px rgba(26,35,126,0.15); }
+.card-img { height:140px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:linear-gradient(135deg,#e8eaf6,#c5cae9); }
+.card-body { padding:14px; }
+.card-tag { font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--navy); background:#e8eaf6; display:inline-block; padding:2px 8px; border-radius:10px; margin-bottom:6px; }
+.card h3 { font-family:'Playfair Display',serif; font-size:0.94rem; font-weight:700; line-height:1.35; margin-bottom:6px; }
+.card-meta { font-size:0.72rem; color:var(--gray); display:flex; gap:10px; }
+
+.ad-inline { background:var(--white); border:1px dashed #ddd; border-radius:10px; padding:12px; text-align:center; margin-bottom:24px; min-height:90px; }
+
+.article-list { display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
+.art-item { background:var(--white); border-radius:12px; padding:14px 16px; display:flex; gap:14px; align-items:center; box-shadow:var(--shadow); cursor:pointer; transition:transform 0.2s; }
+.art-item:hover { transform:translateX(4px); }
+.art-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:#e8eaf6; min-width:36px; line-height:1; }
+.art-info { flex:1; }
+.art-info .tag { font-size:0.65rem; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.08em; }
+.art-info h4 { font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; line-height:1.3; margin:3px 0; }
+.art-info p { font-size:0.72rem; color:var(--gray); }
+
+.sidebar { display:flex; flex-direction:column; gap:20px; }
+.s-card { background:var(--white); border-radius:12px; padding:18px; box-shadow:var(--shadow); }
+.s-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--gold); padding-bottom:8px; margin-bottom:14px; }
+.trend-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #f0f0f0; cursor:pointer; }
+.trend-item:last-child { border-bottom:none; }
+.trend-num { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; color:var(--gold-dark); min-width:24px; }
+.trend-text h5 { font-size:0.82rem; font-weight:600; line-height:1.3; }
+.trend-text span { font-size:0.68rem; color:var(--gray); }
+
+.newsletter { background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-radius:12px; padding:20px; text-align:center; color:var(--white); }
+.newsletter h4 { font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:6px; }
+.newsletter p { font-size:0.78rem; opacity:0.8; margin-bottom:14px; }
+.newsletter input { width:100%; padding:9px 12px; border-radius:8px; border:none; font-size:0.82rem; margin-bottom:8px; outline:none; }
+.newsletter button { width:100%; background:var(--gold); color:var(--navy); border:none; padding:9px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; }
+
+.s-ad { background:var(--white); border:1px dashed #ddd; border-radius:10px; padding:12px; text-align:center; min-height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+footer { background:var(--navy); color:rgba(255,255,255,0.75); padding:36px 20px 20px; margin-top:40px; }
+.footer-grid { max-width:1100px; margin:0 auto 28px; display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px; }
+.footer-brand h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.2rem; margin-bottom:8px; }
+.footer-brand p { font-size:0.82rem; line-height:1.6; }
+.footer-col h4 { color:var(--gold); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:12px; }
+.footer-col a { display:block; color:rgba(255,255,255,0.65); font-size:0.82rem; text-decoration:none; margin-bottom:6px; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { max-width:1100px; margin:0 auto; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; display:flex; justify-content:space-between; font-size:0.75rem; flex-wrap:wrap; gap:8px; }
+
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center; padding:16px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--white); border-radius:16px; max-width:620px; width:100%; max-height:88vh; overflow-y:auto; padding:28px; position:relative; animation:modalIn 0.3s ease; }
+@keyframes modalIn { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-close { position:absolute; top:16px; right:16px; background:#f0f0f0; border:none; width:32px; height:32px; border-radius:50%; font-size:1rem; cursor:pointer; }
+.modal-cat { font-size:0.7rem; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; }
+.modal h2 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; margin-bottom:10px; line-height:1.3; }
+.modal-meta { font-size:0.75rem; color:var(--gray); margin-bottom:16px; display:flex; gap:12px; }
+.modal-ad { margin:18px 0; background:#f9f9f9; border:1px dashed #ccc; border-radius:8px; padding:12px; text-align:center; }
+.modal-body { font-size:0.93rem; line-height:1.8; color:#374151; }
+
+@media(max-width:768px){
+  .container{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .news-grid{grid-template-columns:1fr}
+  .cats-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr;gap:20px}
+  .hero h2{font-size:1.2rem}
+  .header-date{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>🇳🇬</span>
+  <div class="ticker">
+    <span>📰 Nigeria economy grows 3.8% in Q1 2026 &nbsp;•&nbsp; ⚽ Super Eagles qualify for AFCON 2027 &nbsp;•&nbsp; 💰 CBN holds rate at 27.5% &nbsp;•&nbsp; 🌍 AU Summit begins in Addis Ababa &nbsp;•&nbsp; 🏥 Lagos opens 800-bed hospital &nbsp;•&nbsp; 📱 Dangote Refinery hits 60% supply milestone</span>
+  </div>
+  <span id="live-time"></span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">🇳🇬</div>
+    <div class="logo-text">
+      <h1>NaijaPulse Daily</h1>
+      <span>Nigeria's Heartbeat</span>
+    </div>
+  </a>
+  <div class="header-date" id="header-date"></div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="active" onclick="filterCat(null,this)">🏠 Home</a>
+  <a href="#" onclick="filterCat('Politics',this)">🏛️ Politics</a>
+  <a href="#" onclick="filterCat('Business',this)">💼 Business</a>
+  <a href="#" onclick="filterCat('Tech',this)">📱 Tech</a>
+  <a href="#" onclick="filterCat('Sports',this)">⚽ Sports</a>
+  <a href="#" onclick="filterCat('Health',this)">🏥 Health</a>
+  <a href="#" onclick="filterCat('Entertainment',this)">🎬 Entertainment</a>
+  <a href="#" onclick="filterCat('Africa',this)">🌍 Africa</a>
+</nav>
+
+<!-- TOP AD -->
+<div class="ad-wrap">
+  <div class="ad-label">Advertisement</div>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <main>
+    <!-- HERO -->
+    <div class="hero" onclick="openArticle(0)" id="hero-section">
+      <div class="hero-badge">🔥 Top Story</div>
+      <div class="hero-content">
+        <div class="hero-cat">📰 Breaking News</div>
+        <h2>Nigeria's Digital Economy Hits $50 Billion Milestone Amid Tech Boom</h2>
+        <p>The Federal Government announces a landmark achievement as startups, fintech, and e-commerce drive unprecedented growth across the country.</p>
+        <div class="hero-meta">
+          <span>👤 Chidi Okonkwo</span>
+          <span>📅 April 6, 2026</span>
+          <button class="read-btn">Read More →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="cats-row">
+      <div class="cat-card" onclick="filterCat('Politics',null)"><div class="icon">🏛️</div><span>Politics</span></div>
+      <div class="cat-card" onclick="filterCat('Business',null)"><div class="icon">💼</div><span>Business</span></div>
+      <div class="cat-card" onclick="filterCat('Sports',null)"><div class="icon">⚽</div><span>Sports</span></div>
+      <div class="cat-card" onclick="filterCat('Tech',null)"><div class="icon">📱</div><span>Tech</span></div>
+    </div>
+
+    <div class="section-title">Latest News</div>
+    <div class="news-grid" id="news-grid"></div>
+
+    <!-- MID AD -->
+    <div class="ad-inline">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+
+    <div class="section-title">More Stories</div>
+    <div class="article-list" id="article-list"></div>
+
+    <!-- BOTTOM AD -->
+    <div class="ad-inline">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="s-ad">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+
+    <div class="s-card">
+      <div class="s-title">🔥 Trending Now</div>
+      <div id="trending"></div>
+    </div>
+
+    <div class="newsletter">
+      <h4>📬 Stay Informed</h4>
+      <p>Get daily headlines delivered to your inbox</p>
+      <input type="email" placeholder="Your email address">
+      <button onclick="alert('🎉 Thank you for subscribing!')">Subscribe Free →</button>
+    </div>
+
+    <div class="s-ad">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="text-align:center;margin-bottom:24px;">
+    <div class="ad-label" style="color:#888;">Advertisement</div>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🇳🇬 NaijaPulse Daily</h3>
+      <p>Nigeria's most trusted digital news platform. Bringing you accurate, timely, and engaging stories from across Nigeria and Africa every day.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <a href="#">Politics</a><a href="#">Business</a><a href="#">Technology</a>
+      <a href="#">Sports</a><a href="#">Health</a><a href="#">Entertainment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a><a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Advertise</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NaijaPulse Daily. All rights reserved.</span>
+    <span>Powered by Google AdSense · Lagos, Nigeria 🇳🇬</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cat" id="m-cat"></div>
+    <h2 id="m-title"></h2>
+    <div class="modal-meta" id="m-meta"></div>
+    <div class="modal-ad">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2423290395835855" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+const articles = [
+  { cat:"Business", icon:"💰", title:"Nigeria's Digital Economy Hits $50 Billion Milestone Amid Tech Boom", author:"Chidi Okonkwo", date:"April 6, 2026", body:"Nigeria's digital economy has officially crossed the $50 billion mark, driven by a surge in fintech adoption, e-commerce growth, and increased smartphone penetration across the country. The Minister of Communications and Digital Economy announced the milestone at a press briefing in Abuja, noting that over 45 million Nigerians now actively participate in the digital economy. Leading the charge are companies like Flutterwave, Paystack, and Kuda Bank, which have attracted billions in international investment. The growth reflects Nigeria's position as Africa's largest tech ecosystem, with Lagos maintaining its status as the continent's premier startup hub. Analysts project the digital economy could double to $100 billion by 2030 if current infrastructure investment continues." },
+  { cat:"Politics", icon:"🏛️", title:"Senate Passes New Electoral Reform Bill After Weeks of Intense Debate", author:"Ngozi Adeyemi", date:"April 5, 2026", body:"After three weeks of intense debate, the Nigerian Senate has passed the Electoral Reform Act 2026, a comprehensive bill designed to strengthen Nigeria's democratic institutions. The bill introduces electronic voting at all polling units nationwide, mandatory voter verification using biometric data, and stiff penalties for electoral fraud. Opposition senators initially blocked the bill over concerns about implementation timelines, but a compromise was reached after INEC presented a detailed 18-month rollout plan. Civil society groups have praised the development as a significant step forward for Nigerian democracy." },
+  { cat:"Sports", icon:"⚽", title:"Super Eagles Seal AFCON 2027 Qualification With Commanding 3-0 Victory", author:"Emeka Nwosu", date:"April 5, 2026", body:"The Super Eagles delivered a masterclass performance at Moshood Abiola National Stadium in Abuja, defeating Cameroon 3-0 to seal their qualification for AFCON 2027. Goals from Victor Osimhen (2) and Ademola Lookman sealed the victory in front of a packed 60,000-capacity crowd. The win puts Nigeria at the top of Group D with 16 points from 6 games. Head coach Finidi George praised the team's discipline and tactical execution, noting that this performance sends a strong message to other African nations." },
+  { cat:"Tech", icon:"📱", title:"MTN Nigeria Launches 5G Services in Six More Cities Across the Country", author:"Taiwo Adesanya", date:"April 4, 2026", body:"MTN Nigeria has officially launched 5G services in six additional Nigerian cities, expanding its ultra-fast network beyond Lagos and Abuja. The cities of Ibadan, Kano, Port Harcourt, Enugu, Kaduna, and Benin City now have access to 5G connectivity, benefiting an estimated 12 million residents. The telecom giant invested over ₦800 billion in network infrastructure upgrades over the past two years. The expansion is expected to accelerate digital transformation in these cities and support smart city initiatives." },
+  { cat:"Health", icon:"🏥", title:"Lagos State Opens Largest Public Hospital in West Africa With 800 Beds", author:"Dr. Amaka Eze", date:"April 4, 2026", body:"Lagos State Governor officially commissioned the Lagos Island Mega Hospital, an 800-bed facility that represents the largest public hospital in West Africa. The hospital features 12 operating theatres, a world-class cancer treatment center, a neonatal intensive care unit, and a telemedicine hub. Built at a cost of ₦120 billion through a public-private partnership, the facility is expected to reduce medical tourism and save Nigerians an estimated $500 million annually in overseas healthcare costs." },
+  { cat:"Entertainment", icon:"🎬", title:"Burna Boy Announces Massive Lagos Concert for 500,000 Fans in December", author:"Sola Martins", date:"April 3, 2026", body:"Grammy Award-winning artist Burna Boy has announced the biggest concert in African history — a free outdoor show for 500,000 fans at Tafawa Balewa Square in Lagos. Dubbed 'African Giant: Homecoming', the concert is scheduled for December 2026 and will feature Wizkid, Davido, Tiwa Savage, and Tems. The event will be broadcast live across 50 African countries and streamed globally on major platforms." },
+  { cat:"Africa", icon:"🌍", title:"African Union Launches $200 Billion Infrastructure Fund for Member States", author:"Fatima Al-Hassan", date:"April 3, 2026", body:"The African Union, in partnership with the African Development Bank, has launched a $200 billion infrastructure development fund targeting roads, railways, renewable energy, and digital connectivity across 55 member states. Nigeria is set to receive the largest allocation of $18 billion, earmarked for the Lagos-Abuja expressway upgrade, rural electrification, and broadband expansion." },
+  { cat:"Business", icon:"📈", title:"Dangote Refinery Now Supplying 60% of Nigeria's Daily Petrol Needs", author:"Ibrahim Yusuf", date:"April 2, 2026", body:"The Dangote Petroleum Refinery in Lagos has achieved a landmark production milestone, now supplying 60% of Nigeria's daily petrol consumption. The refinery, with a capacity of 650,000 barrels per day, has saved Nigeria an estimated $4 billion in foreign exchange. Dangote announced plans to begin exporting refined petroleum products to neighboring countries by Q3 2026. The development has stabilized fuel prices and reduced queues at filling stations across the country." }
+];
+
+function renderNews(filter) {
+  const list = filter ? articles.filter(a=>a.cat===filter) : articles;
+  document.getElementById('news-grid').innerHTML = list.slice(0,4).map((a,i)=>`
+    <div class="card" onclick="openArticle(${articles.indexOf(a)})">
+      <div class="card-img">${a.icon}</div>
+      <div class="card-body">
+        <span class="card-tag">${a.cat}</span>
+        <h3>${a.title}</h3>
+        <div class="card-meta"><span>👤 ${a.author}</span><span>📅 ${a.date}</span></div>
+      </div>
+    </div>`).join('');
+  document.getElementById('article-list').innerHTML = list.slice(4).map((a,i)=>`
+    <div class="art-item" onclick="openArticle(${articles.indexOf(a)})">
+      <div class="art-num">0${i+5}</div>
+      <div class="art-info">
+        <div class="tag">${a.cat}</div>
+        <h4>${a.title}</h4>
+        <p>${a.author} · ${a.date}</p>
+      </div>
+      <span style="font-size:1.3rem">${a.icon}</span>
+    </div>`).join('');
+}
+
+function renderTrending() {
+  const t = [...articles].sort(()=>Math.random()-0.5).slice(0,5);
+  document.getElementById('trending').innerHTML = t.map((a,i)=>`
+    <div class="trend-item" onclick="openArticle(${articles.indexOf(a)})">
+      <div class="trend-num">${i+1}</div>
+      <div class="trend-text"><h5>${a.title}</h5><span>${a.cat} · ${a.date}</span></div>
+    </div>`).join('');
+}
+
+function filterCat(cat, el) {
+  renderNews(cat);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+function openArticle(i) {
+  const a = articles[i];
+  document.getElementById('m-cat').textContent = a.icon+' '+a.cat;
+  document.getElementById('m-title').textContent = a.title;
+  document.getElementById('m-meta').innerHTML = `<span>👤 ${a.author}</span><span>📅 ${a.date}</span>`;
+  document.getElementById('m-body').textContent = a.body;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this)closeModal(); });
+
+function tick() {
+  const n=new Date();
+  document.getElementById('live-time').textContent=n.toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+}
+setInterval(tick,1000); tick();
+document.getElementById('header-date').textContent=new Date().toLocaleDateString('en-NG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+renderNews();
+renderTrending();
+</script>
+</body>
+</html>
